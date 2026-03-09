@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import "./css/auth.css";
+import { getGoogleOAuthUrl } from "../api/auth";
 
 export default function SignIn() {
   const [userName, setUserName] = useState("");
@@ -54,6 +55,17 @@ export default function SignIn() {
 
           <button type="submit" className="auth-button">
             Sign In
+          </button>
+
+          {/* google oauth button */}
+          <button
+            type="button"
+            className="auth-button oauth-button"
+            onClick={() => {
+              window.location.href = getGoogleOAuthUrl();
+            }}
+          >
+            Sign in with Google
           </button>
         </form>
 

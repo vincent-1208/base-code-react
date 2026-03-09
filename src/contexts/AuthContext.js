@@ -72,6 +72,13 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(STORAGE_KEYS.user);
   }
 
+  // utility used by social/OAuth callbacks to inject tokens provided by the
+  // backend without going through the username/password signIn flow.
+  function setAuthData(data) {
+    persistTokens(data);
+    return data;
+  }
+
   async function tryRefresh() {
     if (!refreshToken) return null;
     try {
@@ -97,6 +104,7 @@ export function AuthProvider({ children }) {
     signUp,
     signOut,
     tryRefresh,
+    setAuthData, // for OAuth callback handlers
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

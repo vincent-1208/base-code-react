@@ -1,4 +1,15 @@
-const API_URL = "http://localhost:8080";
+export const API_URL = "http://localhost:8080";
+
+/**
+ * Helper for resolving the Google OAuth entry point on the backend.
+ *
+ * The backend is expected to expose an endpoint that begins the OAuth flow
+ * (e.g. `/api/v1/auth/google`) and a callback that will eventually return
+ * tokens or redirect back to the front‑end.
+ */
+export function getGoogleOAuthUrl() {
+  return `${API_URL}/api/v1/auth/google`;
+}
 
 async function handleResponse(res) {
   const text = await res.text();

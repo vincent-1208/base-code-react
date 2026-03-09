@@ -5,6 +5,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import Home from "./pages/Home";
+import OAuth2RedirectHandler from "./pages/OAuth2RedirectHandler";
 import NavBar from "./components/NavBar";
 
 function App() {
@@ -17,6 +18,11 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/signin" element={<SignIn />} />
             <Route path="/signup" element={<SignUp />} />
+            {/* OAuth redirects from the backend land here */}
+            <Route
+              path="/oauth2/redirect"
+              element={<OAuth2RedirectHandler />}
+            />
           </Routes>
         </main>
       </div>
